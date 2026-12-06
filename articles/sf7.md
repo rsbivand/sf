@@ -12,7 +12,7 @@ it can be switched off (resorting to flat space geometry) by
 ``` r
 
 library(sf)
-## Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+## Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
 ## 
 ## Attaching package: 'sf'
 ## The following objects are masked from 'package:lwgeom':
@@ -468,14 +468,14 @@ system.time({
   uk_buffer_sf = st_buffer(uk_projected, dist = 20000)
 })
 ##    user  system elapsed 
-##   0.023   0.001   0.022
+##   0.023   0.001   0.024
 # sf way with few than the 30 segments in the buffer
 system.time({
   uk_projected = st_transform(uk_sfc, 27700)
   uk_buffer_sf2 = st_buffer(uk_projected, dist = 20000, nQuadSegs = 4)
 })
 ##    user  system elapsed 
-##   0.005   0.001   0.006
+##   0.007   0.000   0.007
 # s2 with default cell size
 system.time({
   uk_buffer = s2_buffer_cells(uk, distance = 20000)
@@ -487,13 +487,13 @@ system.time({
   uk_buffer2 = s2_buffer_cells(uk, distance = 20000, max_cells = 10000)
 })
 ##    user  system elapsed 
-##   0.175   0.000   0.175
+##   0.175   0.000   0.174
 # s2 with 100 cells
 system.time({
   uk_buffer2 = s2_buffer_cells(uk, distance = 20000, max_cells = 100)
 })
 ##    user  system elapsed 
-##   0.002   0.000   0.003
+##   0.003   0.000   0.003
 ```
 
 The result of the previous benchmarks emphasizes the point that there

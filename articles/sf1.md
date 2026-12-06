@@ -72,7 +72,7 @@ The four possible cases then are:
 
 The following seven simple feature types are the most common, and are
 for instance the only ones used for
-[GeoJSON](https://www.rfc-editor.org/rfc/rfc7946):
+[GeoJSON](https://www.rfc-editor.org/info/rfc7946/):
 
 | type | description |
 |----|----|
@@ -158,7 +158,7 @@ package:
 ``` r
 
 library(sf)
-## Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+## Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
 nc <- st_read(system.file("shape/nc.shp", package="sf"))
 ## Reading layer `nc' from data source 
 ##   `/home/runner/work/_temp/Library/sf/shape/nc.shp' using driver `ESRI Shapefile'
